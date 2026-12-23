@@ -16,6 +16,19 @@ Internal DataBeat platform for running account analyses and audits with Claude.
 - `tests/`: offline tests of the engine and the app with a simulated API.
 - `Dockerfile`: packages the app for whichever host is chosen in Step 4.
 
+## Public demo site (temporary)
+
+`docs/index.html` is a standalone version of the platform page, served by
+GitHub Pages. It shows the analysis library, the account audit planner and the
+methodologies, and runs file checks in the visitor's browser only (files are
+never uploaded). It cannot run analyses. Rebuild it after changing analyses or
+the page: `python tools/build_preview.py --site`.
+
+**Temporary arrangement:** the site and this repository are public while they
+hold no client data and no real methodologies. Before adding real analyses,
+client data or an API key, move back to a private repository and a signed-in
+setup.
+
 ## Setup
 
 ```

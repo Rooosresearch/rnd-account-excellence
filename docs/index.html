@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R&D Account Excellence</title>
+<meta name="claude:search" content="Internal platform for account analyses and audits. A home page with search, an account audit entry and analyses grouped by platform category (Web Publisher, SSP, CTV); collapsible analysis lists with filters; a step-by-step upload and file check for each analysis; a consolidated account audit planner; methodology pages and run history. Light, minimal layout with white panels and a calm blue accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f9,#12151a);--surface:light-dark(#ffffff,#1a1e25);--soft:light-dark(#f1f3f6,#222730);--ink:light-dark(#1d2433,#e8ebf0);--muted:light-dark(#667085,#9aa3b2);--line:light-dark(#e4e7ec,#2c323c);--line2:light-dark(#d0d5dd,#3a414d);
+--accent:light-dark(#3a5bd9,#8ea6ff);--accent-soft:light-dark(#eef2ff,#232c4a);--accent-ink:light-dark(#2e47ad,#b9c8ff);
+--web:#3a5bd9;--ssp:#0e9384;--ctv:#7a5af8;--other:#98a2b3;
+--ok:light-dark(#1f7a4d,#6fd39b);--ok-bg:light-dark(#ecf8f1,#173024);--bad:light-dark(#c4432b,#ff9b85);--bad-bg:light-dark(#fdf0ec,#3a1d16);--warn:light-dark(#a15c07,#f3c36a);--warn-bg:light-dark(#fff6e6,#3a2c12);
+--serif:"Instrument Serif",Georgia,serif;--r:12px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:600}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,3vw)}
+.scroll{overflow-x:auto}
+.muted{color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--serif);font-size:20px}
+.brand b{font-weight:600;font-size:15px}
+.brand small{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}
+.tabs{display:flex;flex-wrap:wrap;gap:2px}
+.tabs a{padding:8px 12px;border-radius:8px;color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.tabs a:hover{color:var(--ink);background:var(--soft)}
+.tabs a[aria-current=page]{color:var(--accent-ink);background:var(--accent-soft)}
+.right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pill{font-size:12px;font-weight:500;padding:4px 10px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;gap:7px;color:var(--muted);background:var(--surface)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.pill.on i{background:var(--ok)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:600;border:1px solid var(--line)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><span class="mark">D</span><span><b>Account Excellence</b><small>DataBeat R&D</small></span></a>
+  <nav class="tabs" aria-label="Main">
+    <a href="#home" data-v="home">Home</a>
+    <a href="#audit" data-v="audit">Account audit</a>
+    <a href="#analyses" data-v="analyses">Analyses</a>
+    <a href="#runs" data-v="runs">Run history</a>
+  </nav>
+  <div class="right"><span class="pill" id="apiPill" title="Claude API connection"><i></i><span>Claude API</span></span><span class="av" id="av" title="">··</span></div>
+</div></header>
+
+<style>
+main{padding-block:32px 80px;animation:rise .3s ease both}
+.ptitle{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,46px);line-height:1.05;letter-spacing:-.01em;margin:0 0 8px}
+.lede{color:var(--muted);max-width:60ch;margin:0 0 26px;font-size:16px}
+.note{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:22px}
+.note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none}
+.sec{margin-top:34px}
+.sech{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.sech h3{font-size:17px}
+.sech a{font-size:14px;text-decoration:none;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);transition:background .15s,border-color .15s}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.tag{font-size:12px;color:var(--muted);background:var(--soft);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st{font-size:11.5px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st.draft{background:var(--warn-bg);color:var(--warn)}.st.ready{background:var(--ok-bg);color:var(--ok)}.st.in-review{background:var(--soft);color:var(--muted)}
+.empty{border:1.5px dashed var(--line2);border-radius:var(--r);padding:28px 20px;text-align:center;color:var(--muted)}
+.toast{position:fixed;right:18px;bottom:18px;z-index:60;display:grid;gap:8px}
+.toast div{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--accent);padding:11px 16px;border-radius:10px;font-size:14px;box-shadow:0 10px 28px -14px rgba(16,24,40,.35);animation:rise .25s ease both;max-width:340px}
+</style>
+<main class="wrap" id="view" tabindex="-1"><p class="muted">Loading…</p></main>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<style>
+.find{position:relative;max-width:560px;margin-bottom:28px}
+.find input{width:100%;min-height:50px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);padding:0 16px 0 42px;font-size:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.find::before{content:"⌕";position:absolute;left:16px;top:12px;font-size:19px;color:var(--muted)}
+.results{position:absolute;left:0;right:0;top:56px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px -16px rgba(16,24,40,.3);padding:6px;z-index:20;display:grid}
+.results[hidden]{display:none}
+.results a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.results a:hover,.results a:focus{background:var(--soft)}
+.results small{color:var(--muted);margin-left:auto}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;display:grid;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.path:hover{border-color:var(--accent);box-shadow:0 10px 26px -18px rgba(58,91,217,.6);transform:translateY(-2px)}
+.path h3{font-size:20px}
+.path p{margin:0;color:var(--muted);font-size:14.5px}
+.path .go{font-weight:500;color:var(--accent);font-size:14px}
+.path.main{background:linear-gradient(var(--accent-soft),var(--accent-soft));border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-size:18px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.cats{grid-template-columns:minmax(0,1fr)}}
+.cat{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:var(--r);padding:18px 20px;display:grid;gap:10px;align-content:start}
+.cat h4{font-size:16px;display:flex;align-items:center;gap:8px}
+.cat h4 span{margin-left:auto;font-size:13px;color:var(--muted);font-weight:500}
+.cat p{margin:0;color:var(--muted);font-size:13.5px}
+.cat ul{list-style:none;margin:0;padding:0;display:grid}
+.cat li a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}
+.cat li a:hover{color:var(--accent)}
+.cat .none{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.recent{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px}
+.recent div{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.recent div:last-child{border:0}
+</style>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--muted);min-height:40px;display:inline-flex;align-items:center;gap:7px}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink)}
+.seg .n{font-size:12px;opacity:.7}
+.sel{min-height:44px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);padding:0 12px;font-size:15px}
+.srch{flex:1 1 200px;min-height:44px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);padding:0 14px;font-size:16px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.group>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 20px;font-weight:600;font-size:16px}
+.group>summary::-webkit-details-marker{display:none}
+.group>summary::after{content:"›";margin-left:12px;transition:transform .2s;color:var(--muted);font-size:20px}
+.group[open]>summary::after{transform:rotate(90deg)}
+.group>summary .c{margin-left:auto;font-size:13px;color:var(--muted);font-weight:500}
+.item{border-top:1px solid var(--line)}
+.item>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 20px}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary:hover{background:var(--soft)}
+.item>summary b{font-weight:500}
+.item>summary small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.item .body{padding:4px 20px 20px;display:grid;gap:14px;animation:rise .2s ease both}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kv div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.kv span{display:block;font-size:12px;color:var(--muted)}
+.inline{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:560px){.item>summary{grid-template-columns:minmax(0,1fr) auto}.item>summary .tag{display:none}}
+</style>
+
+<style>
+.crumb{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.crumb a{text-decoration:none}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 22px}
+.tabs2{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs2 button{border:0;background:transparent;padding:10px 14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.tabs2 button[aria-selected=true]{color:var(--accent-ink);border-bottom-color:var(--accent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.progress{display:flex;gap:6px;margin-bottom:18px}
+.progress div{flex:1;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.progress i{height:4px;border-radius:9px;background:var(--line);transition:background .3s}
+.progress .done i{background:var(--ok)}.progress .done{color:var(--ok)}
+.progress .now i{background:var(--accent)}.progress .now{color:var(--accent-ink);font-weight:500}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+.box h4{font-size:16px}
+.drop{margin-top:12px;border:1.5px dashed var(--line2);border-radius:10px;padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:background .15s,border-color .15s;position:relative}
+.drop:hover,.drop.over{background:var(--accent-soft);border-color:var(--accent)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .ico{flex:none}
+.drop.has{border-style:solid;border-color:var(--ok);background:var(--ok-bg)}
+.x{border:0;background:transparent;font-size:18px;color:var(--muted);width:32px;height:32px;border-radius:50%;position:relative;z-index:2;margin-left:auto}
+.x:hover{background:var(--soft);color:var(--ink)}
+details.cols{margin-top:10px;font-size:13.5px;color:var(--muted)}
+details.cols summary{padding:4px 0;width:fit-content}
+.colz{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.col{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);transition:.25s}
+.col.ok{background:var(--ok-bg);color:var(--ok)}.col.ok::before{content:"✓ "}
+.col.miss{background:var(--bad-bg);color:var(--bad)}.col.miss::before{content:"✕ "}
+.field{display:grid;gap:6px;margin-top:12px}
+.field label{font-size:14px;font-weight:500}
+.field input{min-height:44px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);padding:0 12px;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{font-size:13px;color:var(--muted)}
+.res{border-radius:var(--r);padding:16px 18px;border:1px solid var(--line);background:var(--surface);margin-top:14px;animation:rise .25s ease both}
+.res.ok{border-color:var(--ok)}.res.bad{border-color:var(--bad)}
+.res h4{margin:0 0 8px;font-size:15px}
+.res ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.res li{display:flex;gap:8px;font-size:14px}
+.res li::before{flex:none;width:16px}
+.res .e::before{content:"✕";color:var(--bad)}.res .w::before{content:"!";color:var(--warn);font-weight:700;text-align:center}.res .i::before{content:"✓";color:var(--ok)}
+.side{position:sticky;top:80px}
+.side h4{font-size:14px;margin-bottom:10px}
+.out{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:9px 0;border-top:1px solid var(--line)}
+.out span{color:var(--muted);font-size:13px}
+</style>
+
+<style>
+.flow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:22px;overflow:hidden}
+@media(max-width:760px){.flow3{grid-template-columns:minmax(0,1fr)}}
+.fs{padding:18px 20px;display:grid;gap:4px;align-content:start;position:relative}
+.fs+.fs{border-left:1px solid var(--line)}
+@media(max-width:760px){.fs+.fs{border-left:0;border-top:1px solid var(--line)}}
+.fs b{display:flex;align-items:center;gap:8px;font-weight:600}
+.fs b i{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;font-size:12.5px}
+.fs p{margin:0;font-size:14px;color:var(--muted)}
+.ready{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:8px}
+.meter{flex:1 1 240px;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.meter div{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+.list{display:grid}
+.li{border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li>summary{list-style:none;display:flex;gap:10px;align-items:center;padding:12px 0;font-size:14.5px}
+.li>summary::-webkit-details-marker{display:none}
+.li>summary::after{content:"›";margin-left:auto;color:var(--muted);transition:transform .2s;font-size:18px}
+.li[open]>summary::after{transform:rotate(90deg)}
+.li .body{padding:0 0 14px;font-size:14px;color:var(--muted);display:grid;gap:8px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.md{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.md{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+.toc{position:sticky;top:84px;display:grid;border-left:1px solid var(--line)}
+.toc a{padding:6px 12px;font-size:13px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;margin-left:-1px}
+.toc a:hover{color:var(--ink);border-left-color:var(--accent)}
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,34px)}
+.prose h2{font-size:21px;margin:28px 0 8px;scroll-margin-top:84px}.prose h2:first-child{margin-top:0}
+.prose h3{font-size:17px;margin:18px 0 6px}
+.prose p,.prose li{max-width:72ch}
+.prose table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.prose th{font-size:12.5px;color:var(--muted);font-weight:600;background:var(--soft)}
+.prose code{font-size:12.5px;background:var(--soft);padding:1px 6px;border-radius:5px}
+table.runs{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table.runs th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;padding:12px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+table.runs td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+.sp{font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.sp.completed{background:var(--ok-bg);color:var(--ok)}.sp.failed,.sp.completed_with_errors,.sp.input_check_failed{background:var(--bad-bg);color:var(--bad)}.sp.running,.sp.started{background:var(--accent-soft);color:var(--accent-ink)}
+</style>
+
+<script>
+{
+const PREVIEW = {"status": {"user": "preview", "engine": "preview", "api_connected": false, "analyses": 1}, "analyses": [{"id": "demo-fill-rate-check", "display_name": "Demo: fill rate check by SSP", "version": "0.1", "status": "draft", "summary": "Engine test analysis. Flags SSPs whose fill rate fell sharply during the period.", "applies_to": ["web_publisher"], "area": "yield", "inputs": [{"id": "ssp_report", "label": "Daily SSP performance report", "description": "One row per day per SSP with ad requests, impressions and revenue", "required": true, "formats": ["csv", "xlsx"], "min_date_range_days": 14, "expected_columns": [{"name": "date", "type": "date", "required": true}, {"name": "ssp", "type": "text", "required": true}, {"name": "ad_requests", "type": "number", "required": true}, {"name": "impressions", "type": "number", "required": true}, {"name": "revenue", "type": "currency", "unit": "", "required": true}]}], "context_questions": [{"id": "reporting_currency", "question": "Which currency are the revenue figures in?", "required": true}], "model": "sonnet", "estimated_runtime_minutes": 5, "audit_signals": ["Fill rate on one SSP falls 5 or more percentage points between halves of the period"], "outputs": ["report.docx", "findings.json"]}], "methodology": {"demo-fill-rate-check": "# Demo: fill rate check by SSP\n\n## Purpose\n\nTest analysis for the platform engine. It finds SSPs whose fill rate fell\nsharply between the first and second half of the period and estimates the\nrevenue lost as a result.\n\n## When to use\n\n- Testing the engine, the skill upload and the output collection.\n\n## When not to use\n\n- Real account work. This method is deliberately simple.\n\n## Inputs\n\n| Input ID | What it is | Required |\n|---|---|---|\n| ssp_report | Daily SSP report with date, ssp, ad_requests, impressions, revenue | Yes |\n\nContext answers: reporting currency.\n\n## Before you start: data checks\n\nRun the standard checks in `reference/report_standards.md`. Also:\n\n| Check | If it fails |\n|---|---|\n| The period covers at least 14 days | Stop and report the gap in `data_issues` |\n| Every SSP has data in both halves of the period | Exclude that SSP and note it in `data_issues` |\n\n## Method\n\n### Step 1: Split the period\n- What to do: split the dates into two halves of equal length. With an odd\n  number of days, the middle day goes to the first half.\n- Data used: date.\n- Produces: a period label (first, second) for each row.\n\n### Step 2: Fill rate by SSP and half\n- What to do: sum ad_requests and impressions by SSP and half; compute fill rate.\n- Data used: ssp, ad_requests, impressions.\n- Produces: fill rate per SSP for each half, and the change in percentage points.\n\n### Step 3: Flag and estimate impact\n- What to do: flag SSPs whose fill rate fell by 5 percentage points or more.\n  For each, estimate lost revenue.\n- Data used: results of Step 2, revenue.\n- Produces: flagged SSPs with estimated lost revenue.\n\n## Calculations\n\n| Metric | Formula | Input columns | Unit |\n|---|---|---|---|\n| Fill rate | impressions / ad_requests | impressions, ad_requests | % |\n| Fill rate change | fill rate (second half) - fill rate (first half) | from Step 2 | percentage points |\n| eCPM | revenue / impressions x 1000 (whole period) | revenue, impressions | currency |\n| Estimated lost revenue | second-half ad_requests x (first-half fill rate - second-half fill rate) / 1000 x eCPM | from Steps 2-3 | currency |\n\n## Interpretation rules\n\n| Result | Threshold | Meaning |\n|---|---|---|\n| Fill rate change | -5 points or worse | Significant drop: flag (severity high if -10 points or worse, otherwise medium) |\n| Fill rate change | better than -5 points | Stable: no action |\n\n## Recommendations\n\n- If an SSP is flagged, recommend reviewing its floor prices, demand\n  configuration and any blocking rules changed around the start of the drop,\n  because the drop is specific to that SSP rather than account-wide.\n- Prioritise by estimated lost revenue, highest first.\n\n## Outputs\n\nProduce these files:\n\n1. **`report.docx`**: the analysis report, following\n   `templates/report_outline.md` and the formatting rules in\n   `reference/report_standards.md`.\n2. **`findings.json`**: a structured summary following\n   `reference/findings_schema.json`, used by the platform to display results.\n\n## Quality checks before finishing\n\n- Every figure in the report matches a value computed in code.\n- Fill rates per SSP reconcile with the summed impressions and ad requests.\n- Every recommendation cites a flagged SSP.\n\n## Limitations\n\n- Assumes ad requests are counted the same way across SSPs.\n- The lost-revenue estimate assumes the whole-period eCPM would have held.\n"}};
+const CATS = [
+  {id: 'web_publisher', slug: 'web', name: 'Web Publisher', c: 'var(--web)', desc: 'Websites monetised through programmatic and direct demand.'},
+  {id: 'ssp', slug: 'ssp', name: 'SSP', c: 'var(--ssp)', desc: 'Supply-side platforms and their demand partners.'},
+  {id: 'ctv', slug: 'ctv', name: 'CTV', c: 'var(--ctv)', desc: 'Connected TV apps and streaming inventory.'},
+];
+const AUDIT_MIN = 5;
+const S = {status: null, analyses: [], runs: [], preview: false, answers: {}, method: {}, files: {}, checks: {}, cat: 'all', area: 'all', q: '', auditCat: 'web_publisher'};
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const human = s => String(s ?? '').replace(/_/g, ' ');
+const cap = s => { const h = human(s); return h.length <= 4 ? h.toUpperCase() : h.replace(/^\w/, c => c.toUpperCase()); };
+const inCat = (a, id) => (a.applies_to || []).includes(id);
+const catOf = slug => CATS.find(c => c.slug === slug || c.id === slug);
+const others = () => S.analyses.filter(a => !CATS.some(c => inCat(a, c.id)));
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({answers: S.answers, cat: S.cat, area: S.area, auditCat: S.auditCat}));
+
+function toast(msg) { const d = document.createElement('div'); d.textContent = msg; $('toast').append(d); setTimeout(() => d.remove(), 3400); }
+
+async function api(path, opts) {
+  const r = await fetch('api/' + path, opts);
+  const body = (r.headers.get('content-type') || '').includes('json') ? await r.json() : null;
+  if (!r.ok || body === null) throw new Error(body?.error || ('Request failed (' + r.status + ')'));
+  return body;
+}
+
+async function boot(saved) {
+  Object.assign(S, {answers: saved?.answers || {}, cat: saved?.cat || 'all', area: saved?.area || 'all', auditCat: saved?.auditCat || 'web_publisher'});
+  try {
+    S.status = await api('status');
+    [S.analyses, S.runs] = await Promise.all([api('analyses'), api('runs')]);
+  } catch (err) {
+    if (!PREVIEW) { $('view').innerHTML = '<div class="empty">Could not reach the platform: ' + esc(err.message) + '</div>'; return; }
+    S.preview = true; S.status = PREVIEW.status; S.analyses = PREVIEW.analyses; S.method = PREVIEW.methodology;
+  }
+  const user = S.preview ? 'Preview' : S.status.user;
+  $('av').textContent = S.preview ? 'PV' : user.split('@')[0].split(/[._-]/).map(p => p[0] || '').join('').slice(0, 2).toUpperCase();
+  $('av').title = user;
+  const on = apiOn();
+  $('apiPill').classList.toggle('on', on);
+  $('apiPill').title = on ? 'Claude API connected' : 'Claude API not connected yet';
+  route();
+}
+const apiOn = () => S.status.api_connected && !S.preview;
+
+function setNav(v) { document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); }
+const previewNote = () => S.preview ? '<div class="note">Preview of the platform. It is not connected to the engine yet, so file checks run in your browser.</div>' : '';
+
+function route() {
+  const h = location.hash.slice(1) || 'home';
+  if (h.startsWith('analysis-')) return viewAnalysis(h.slice(9), 'run');
+  if (h.startsWith('method-')) return viewAnalysis(h.slice(7), 'method');
+  if (h.startsWith('analyses-')) { S.cat = catOf(h.slice(9))?.id || 'all'; return viewAnalyses(); }
+  ({home: viewHome, audit: viewAudit, analyses: viewAnalyses, runs: viewRuns}[h] || viewHome)();
+}
+
+/* ---------- Home ---------- */
+function viewHome() {
+  setNav('home');
+  const recent = S.runs.slice(0, 4);
+  $('view').innerHTML = `${previewNote()}
+  <h2 class="ptitle">Account analyses and audits</h2>
+  <p class="lede">Find gaps in an account and what to do about them, using R&D's methodologies.</p>
+  <div class="find"><input id="find" type="text" placeholder="Find an analysis by name or topic" aria-label="Find an analysis" autocomplete="off"><div class="results" id="results" hidden></div></div>
+  <div class="paths">
+    <a class="path main" href="#audit"><span class="ico" aria-hidden="true">◎</span><h3>Audit an account</h3><p>A consolidated assessment: every relevant analysis screens the account, the ones that find issues go deeper, and you get one report.</p><span class="go">Start an audit →</span></a>
+    <a class="path" href="#analyses"><span class="ico" aria-hidden="true">▤</span><h3>Run a single analysis</h3><p>Already know the question? Pick one analysis, upload its data and get its report.</p><span class="go">Browse ${S.analyses.length} analys${S.analyses.length === 1 ? 'is' : 'es'} →</span></a>
+  </div>
+  <section class="sec"><div class="sech"><h3>Browse by account type</h3><a href="#analyses">All analyses →</a></div>
+  <div class="cats">${CATS.map(c => {
+    const list = S.analyses.filter(a => inCat(a, c.id));
+    return `<div class="cat" style="--c:${c.c}"><h4><span class="dot" style="background:${c.c}"></span>${c.name}<span>${list.length}</span></h4><p>${c.desc}</p>
+      ${list.length ? '<ul>' + list.slice(0, 4).map(a => `<li><a href="#analysis-${esc(a.id)}">${esc(a.display_name)}<span class="muted">→</span></a></li>`).join('') + '</ul>' + (list.length > 4 ? `<a href="#analyses-${c.slug}" style="font-size:14px">View all ${list.length}</a>` : '') : '<div class="none">Analyses in preparation.</div>'}</div>`;
+  }).join('')}</div></section>
+  <section class="sec"><div class="sech"><h3>Recent runs</h3>${recent.length ? '<a href="#runs">Run history →</a>' : ''}</div>
+  ${recent.length ? '<div class="recent">' + recent.map(r => `<div><b>${esc(r.display_name || r.analysis_id)}</b><span class="muted">${esc(r.requested_by)} · ${esc((r.started || '').slice(0, 10))}</span><span class="sp ${esc(r.status)}">${esc(human(r.status))}</span></div>`).join('') + '</div>'
+    : '<div class="empty" style="padding:18px">No runs yet. Your runs and audits will appear here.</div>'}</section>`;
+  const input = $('find'), box = $('results');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    const hits = q ? S.analyses.filter(a => [a.display_name, a.summary, a.area, ...(a.applies_to || [])].join(' ').toLowerCase().includes(q)).slice(0, 6) : [];
+    box.hidden = !q;
+    box.innerHTML = hits.length ? hits.map(a => `<a href="#analysis-${esc(a.id)}"><span class="dot" style="background:${catOf((a.applies_to || [])[0])?.c || 'var(--other)'}"></span>${esc(a.display_name)}<small>${esc(cap(a.area))}</small></a>`).join('') : '<span class="hint" style="padding:10px 12px">No analysis matches. Try another word.</span>';
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; box.hidden = true; } });
+}
+
+/* ---------- Analyses, grouped by category ---------- */
+function viewAnalyses() {
+  setNav('analyses');
+  const areas = [...new Set(S.analyses.map(a => a.area).filter(Boolean))].sort();
+  const groups = [...CATS, ...(others().length ? [{id: 'other', slug: 'other', name: 'Other', c: 'var(--other)'}] : [])];
+  $('view').innerHTML = `${previewNote()}
+  <h2 class="ptitle">Analyses</h2>
+  <p class="lede">Grouped by account type. Open an analysis to see what it needs, then run it.</p>
+  <div class="tools">
+    <div class="seg" id="seg" role="group" aria-label="Account type">${[{id: 'all', name: 'All'}, ...groups].map(g => `<button type="button" data-c="${g.id}" aria-pressed="${S.cat === g.id}">${g.c ? '<span class="dot" style="background:' + g.c + '"></span>' : ''}${g.name}</button>`).join('')}</div>
+    <select class="sel" id="area" aria-label="Area"><option value="all">All areas</option>${areas.map(a => `<option value="${esc(a)}" ${S.area === a ? 'selected' : ''}>${esc(cap(a))}</option>`).join('')}</select>
+    <input class="srch" id="q" type="text" placeholder="Search" aria-label="Search analyses" value="${esc(S.q)}">
+  </div>
+  <div id="groups"></div>`;
+  const draw = () => {
+    const q = S.q.toLowerCase();
+    const match = a => (S.area === 'all' || a.area === S.area) && (!q || [a.display_name, a.summary, a.area].join(' ').toLowerCase().includes(q));
+    const shown = groups.filter(g => S.cat === 'all' || S.cat === g.id);
+    $('groups').innerHTML = shown.map(g => {
+      const list = (g.id === 'other' ? others() : S.analyses.filter(a => inCat(a, g.id))).filter(match);
+      return `<details class="group" ${list.length || S.cat !== 'all' ? 'open' : ''}><summary><span class="dot" style="background:${g.c}"></span>${g.name}<span class="c">${list.length} analys${list.length === 1 ? 'is' : 'es'}</span></summary>
+        ${list.length ? list.map(item).join('') : '<div class="item" style="padding:16px 20px;color:var(--muted);font-size:14px">' + (q || S.area !== 'all' ? 'No matches here.' : 'Analyses for this account type are in preparation.') + '</div>'}</details>`;
+    }).join('');
+  };
+  $('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.cat = b.dataset.c; document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  $('area').addEventListener('change', e => { S.area = e.target.value; draw(); });
+  $('q').addEventListener('input', e => { S.q = e.target.value; draw(); });
+  draw();
+}
+
+function item(a) {
+  const req = (a.inputs || []).filter(i => i.required);
+  return `<details class="item"><summary><span><b>${esc(a.display_name)}</b><small>${esc(a.summary)}</small></span><span class="tag">${esc(cap(a.area))}</span><span class="st ${esc(a.status)}">${esc(cap(a.status))}</span></summary>
+    <div class="body">
+      <div class="kv"><div><span>Data needed</span>${req.map(i => esc(i.label)).join(', ') || 'None'}</div><div><span>You receive</span>${(a.outputs || []).map(o => esc(outName(o))).join(', ')}</div>${a.estimated_runtime_minutes ? `<div><span>Typical run time</span>About ${esc(a.estimated_runtime_minutes)} minutes</div>` : ''}</div>
+      <div class="inline"><a class="btn pri" href="#analysis-${esc(a.id)}">Run this analysis</a><a class="btn" href="#method-${esc(a.id)}">How it works</a></div>
+    </div></details>`;
+}
+const outName = o => o.endsWith('.docx') ? 'Word report' : o.endsWith('.xlsx') ? 'Excel tables' : o.endsWith('.json') ? 'Findings summary' : o;
+
+/* ---------- One analysis ---------- */
+function viewAnalysis(id, tab) {
+  setNav('analyses');
+  const a = S.analyses.find(x => x.id === id);
+  if (!a) { $('view').innerHTML = '<div class="empty">Analysis not found. <a href="#analyses">Back to analyses</a></div>'; return; }
+  const cat = catOf((a.applies_to || [])[0]);
+  $('view').innerHTML = `${previewNote()}
+  <div class="crumb"><a href="#analyses">Analyses</a>${cat ? ' / <a href="#analyses-' + cat.slug + '">' + cat.name + '</a>' : ''}</div>
+  <h2 class="ptitle">${esc(a.display_name)}</h2>
+  <p class="lede" style="margin-bottom:22px">${esc(a.summary)}</p>
+  <div class="dmeta">${(a.applies_to || []).map(t => '<span class="tag">' + esc(catOf(t)?.name || cap(t)) + '</span>').join('')}<span class="tag">${esc(cap(a.area))}</span><span class="st ${esc(a.status)}">${esc(cap(a.status))}</span></div>
+  <div class="tabs2" role="tablist"><button role="tab" id="t-run" aria-selected="${tab === 'run'}">Run</button><button role="tab" id="t-method" aria-selected="${tab === 'method'}">How it works</button></div>
+  <div id="pane"></div>`;
+  $('t-run').onclick = () => viewAnalysis(id, 'run');
+  $('t-method').onclick = () => viewAnalysis(id, 'method');
+  tab === 'method' ? paneMethod(a) : paneRun(a);
+}
+
+function paneRun(a) {
+  const ans = S.answers[a.id] ||= {}, files = S.files[a.id] ||= {}, on = apiOn();
+  $('pane').innerHTML = `<div class="two"><div>
+    <div class="progress" id="prog"></div>
+    ${(a.inputs || []).map(i => `
+    <section class="box"><h4>${esc(i.label)}${i.required ? '' : ' <span class="hint">(optional)</span>'}</h4>
+      <p class="hint" style="margin:4px 0 0">${esc(i.description || '')}</p>
+      <label class="drop" id="dz-${esc(i.id)}"><input type="file" id="in-${esc(i.id)}" accept="${esc((i.formats || []).map(f => '.' + f).join(','))}" aria-label="Upload ${esc(i.label)}">
+        <span class="ico" aria-hidden="true">⇪</span><span id="fl-${esc(i.id)}"></span></label>
+      <details class="cols"><summary>Required columns (${(i.expected_columns || []).length})</summary><div class="colz" id="cols-${esc(i.id)}">${(i.expected_columns || []).map(c => `<span class="col" data-c="${esc(c.name)}">${esc(c.name)}</span>`).join('')}</div></details>
+    </section>`).join('')}
+    ${(a.context_questions || []).length ? `<section class="box"><h4>Account details</h4>${a.context_questions.map(q => `<div class="field"><label for="cx-${esc(q.id)}">${esc(q.question)}${q.required ? '' : ' (optional)'}</label><input type="text" id="cx-${esc(q.id)}" data-q="${esc(q.id)}" value="${esc(ans[q.id] || '')}"></div>`).join('')}</section>` : ''}
+    <div class="actions"><button class="btn" type="button" id="chk">Check files</button><button class="btn pri" type="button" id="run" ${on ? '' : 'disabled'}>Run analysis</button>${on ? '' : '<span class="hint">Running opens once the Claude API is connected.</span>'}</div>
+    <div id="out" aria-live="polite"></div>
+  </div>
+  <aside class="side box"><h4>You receive</h4>${(a.outputs || []).map(o => `<div class="out">${esc(outName(o))}<span>${esc(o)}</span></div>`).join('')}
+    <div class="out">Run time<span>${a.estimated_runtime_minutes ? 'About ' + esc(a.estimated_runtime_minutes) + ' min' : 'Varies'}</span></div></aside></div>`;
+
+  for (const i of a.inputs || []) {
+    const inp = $('in-' + i.id), dz = $('dz-' + i.id);
+    const set = f => { if (f) { files[i.id] = f; toast('Added ' + f.name); } else { delete files[i.id]; inp.value = ''; } delete S.checks[a.id]; show(); paintCols(a); progress(a); $('out').innerHTML = ''; };
+    const show = () => {
+      const f = files[i.id];
+      dz.classList.toggle('has', !!f);
+      $('fl-' + i.id).innerHTML = f ? `<b>${esc(f.name)}</b> <span class="hint">${(f.size / 1024).toFixed(0)} KB</span>` : `<b>Drop the file here</b> or click to choose<br><span class="hint">${esc((i.formats || []).join(', ').toUpperCase())}${i.min_date_range_days ? ' · at least ' + esc(i.min_date_range_days) + ' days' : ''}</span>`;
+      dz.querySelector('.x')?.remove();
+      if (f) { const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove file'); x.onclick = e => { e.preventDefault(); e.stopPropagation(); set(null); }; dz.append(x); }
+    };
+    inp.addEventListener('change', () => inp.files[0] && set(inp.files[0]));
+    ['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(t => dz.addEventListener(t, () => dz.classList.remove('over')));
+    dz.addEventListener('drop', e => { e.preventDefault(); e.dataTransfer.files[0] && set(e.dataTransfer.files[0]); });
+    show();
+  }
+  $('pane').addEventListener('input', e => { const q = e.target.dataset?.q; if (q) { ans[q] = e.target.value; progress(a); } });
+  $('chk').onclick = () => check(a);
+  $('run').onclick = () => run(a);
+  progress(a); paintCols(a);
+  if (S.checks[a.id]) showReport(S.checks[a.id]);
+}
+
+function progress(a) {
+  const files = S.files[a.id] || {}, ans = S.answers[a.id] || {};
+  const st = [['Upload data', (a.inputs || []).every(i => !i.required || files[i.id])],
+              ['Account details', (a.context_questions || []).every(q => !q.required || String(ans[q.id] || '').trim())],
+              ['Check files', !!S.checks[a.id]?.ok], ['Run', false]];
+  const now = st.findIndex(s => !s[1]);
+  $('prog').innerHTML = st.map(([t, d], n) => `<div class="${d ? 'done' : n === now ? 'now' : ''}"><i></i>${t}</div>`).join('');
+}
+
+function paintCols(a) {
+  const rep = S.checks[a.id];
+  for (const i of a.inputs || []) {
+    const r = rep?.inputs?.find(x => x.input_id === i.id || x.file === S.files[a.id]?.[i.id]?.name);
+    const missing = new Set([...(r?.errors || []), ...(r?.warnings || [])].map(m => (m.match(/missing column '(.+?)'/) || [])[1]).filter(Boolean));
+    const box = $('cols-' + i.id);
+    box?.querySelectorAll('.col').forEach(el => { el.classList.remove('ok', 'miss'); if (r?.summary?.rows !== undefined) el.classList.add(missing.has(el.dataset.c) ? 'miss' : 'ok'); });
+    if (r?.summary?.rows !== undefined && box) box.closest('details').open = true;
+  }
+}
+
+function formData(a) {
+  const fd = new FormData();
+  Object.entries(S.files[a.id] || {}).forEach(([k, f]) => fd.append('file_' + k, f));
+  fd.append('context', JSON.stringify(S.answers[a.id] || {}));
+  return fd;
+}
+
+function showReport(r) {
+  const li = (c, t) => '<li class="' + c + '">' + esc(t) + '</li>', items = [];
+  [...(r.errors || []), ...(r.context_errors || [])].forEach(m => items.push(li('e', m)));
+  (r.inputs || []).forEach(i => {
+    const sum = i.summary || {}, range = Object.entries(sum).filter(([k]) => k.endsWith('_range')).map(([, v]) => v).join(', ');
+    if (sum.rows !== undefined) items.push(li('i', i.file + ': ' + sum.rows + ' rows' + (range ? ', ' + range : '')));
+    (i.errors || []).forEach(m => items.push(li('e', m)));
+    (i.warnings || []).forEach(m => items.push(li('w', m)));
+  });
+  $('out').innerHTML = `<div class="res ${r.ok ? 'ok' : 'bad'}"><h4>${r.ok ? 'Files are ready' : 'A few things to fix'}</h4><ul>${items.join('')}</ul>${r.preview ? '<p class="hint" style="margin:10px 0 0">Preview check of CSV files in your browser.</p>' : ''}</div>`;
+}
+
+async function check(a) {
+  const b = $('chk'); b.disabled = true; b.textContent = 'Checking…';
+  try {
+    const r = S.preview ? await previewCheck(a) : await api('analyses/' + a.id + '/check', {method: 'POST', body: formData(a)});
+    S.checks[a.id] = r; showReport(r); paintCols(a); progress(a); toast(r.ok ? 'Files look good' : 'Some checks need attention');
+  } catch (err) { $('out').innerHTML = '<div class="res bad">' + esc(err.message) + '</div>'; }
+  b.disabled = false; b.textContent = 'Check files';
+}
+
+async function run(a) {
+  $('run').disabled = true;
+  try {
+    const {run_id} = await api('analyses/' + a.id + '/run', {method: 'POST', body: formData(a)});
+    toast('Analysis started');
+    $('out').innerHTML = '<div class="res">Analysis started. It usually takes a few minutes; follow it in <a href="#runs">Run history</a>.</div>';
+    poll(run_id);
+  } catch (err) { $('out').innerHTML = '<div class="res bad">' + esc(err.message) + '</div>'; $('run').disabled = false; }
+}
+
+async function poll(runId) {
+  for (let i = 0; i < 240; i++) {
+    await new Promise(r => setTimeout(r, 5000));
+    try { const r = await api('runs/' + runId); if (!['running', 'started'].includes(r.status)) { S.runs = await api('runs'); toast('Analysis ' + human(r.status)); if (location.hash === '#runs') viewRuns(); return; } } catch { return; }
+  }
+}
+
+const norm = s => String(s).replace(/[\s_\-]+/g, '').toLowerCase();
+function splitCsv(line) { const out = []; let cur = '', q = false; for (const ch of line) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(v => v.trim()); }
+async function previewCheck(a) {
+  const files = S.files[a.id] || {}, ans = S.answers[a.id] || {};
+  const report = {ok: true, errors: [], inputs: [], preview: true, context_errors: []};
+  (a.context_questions || []).forEach(q => { if (q.required && !String(ans[q.id] || '').trim()) report.context_errors.push('Answer: ' + q.question); });
+  for (const i of a.inputs || []) {
+    const f = files[i.id];
+    if (!f) { if (i.required) report.errors.push('Add the file: ' + i.label); continue; }
+    const res = {input_id: i.id, file: f.name, errors: [], warnings: [], summary: {}};
+    report.inputs.push(res);
+    if (!/\.csv$/i.test(f.name)) { res.warnings.push('Excel files are checked on the platform; the preview checks CSV only.'); continue; }
+    const lines = (await f.text()).split(/\r?\n/).filter(l => l.trim());
+    const head = splitCsv(lines[0] || ''), rows = lines.slice(1).map(splitCsv);
+    res.summary.rows = rows.length;
+    for (const c of i.expected_columns || []) {
+      const k = head.findIndex(h => norm(h) === norm(c.name));
+      if (k < 0) { (c.required === false ? res.warnings : res.errors).push("missing column '" + c.name + "'"); continue; }
+      const vals = rows.map(r => r[k]).filter(v => v !== undefined && v !== '');
+      if (c.type === 'date') {
+        const ds = vals.map(v => Date.parse(v)).filter(n => !isNaN(n));
+        if (ds.length < vals.length * 0.95) res.errors.push("column '" + c.name + "': some values are not dates");
+        else if (ds.length) { const days = Math.round((Math.max(...ds) - Math.min(...ds)) / 864e5) + 1; res.summary[c.name + '_range'] = days + ' days of data'; if (i.min_date_range_days && days < i.min_date_range_days) res.errors.push("column '" + c.name + "' covers " + days + ' days; at least ' + i.min_date_range_days + ' are needed'); }
+      } else if (['number', 'currency', 'percent'].includes(c.type)) {
+        const bad = vals.filter(v => isNaN(Number(String(v).replace(/[,\s%$€£₹¥]/g, '')))).length;
+        if (bad > vals.length * 0.05) res.errors.push("column '" + c.name + "': " + bad + ' values are not numbers');
+      }
+    }
+  }
+  report.ok = !report.errors.length && !report.context_errors.length && report.inputs.every(r => !r.errors.length);
+  return report;
+}
+
+/* ---------- Methodology ---------- */
+function md(src) {
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+  const lines = src.replace(/<!--[\s\S]*?-->/g, '').split('\n');
+  let html = '', list = null, table = null, para = [];
+  const toc = [];
+  const flush = () => {
+    if (para.length) { html += '<p>' + inline(para.join(' ')) + '</p>'; para = []; }
+    if (list) { html += '</' + list + '>'; list = null; }
+    if (table) { html += '<div class="scroll"><table>' + table.map((r, n) => '<tr>' + r.map(c => n ? '<td>' + inline(c) + '</td>' : '<th>' + inline(c) + '</th>').join('') + '</tr>').join('') + '</table></div>'; table = null; }
+  };
+  for (const raw of lines) {
+    const l = raw.trim(); let m;
+    if (!l) { flush(); continue; }
+    if ((m = l.match(/^(#{1,3})\s+(.*)/))) { flush(); if (m[1].length === 1) continue; const lv = m[1].length, id = 'sec-' + toc.length; if (lv === 2) toc.push([id, m[2]]); html += `<h${lv}${lv === 2 ? ' id="' + id + '"' : ''}>${inline(m[2])}</h${lv}>`; continue; }
+    if (l.startsWith('|')) { if (/^\|[\s:\-|]+\|$/.test(l)) continue; if (!table) { flush(); table = []; } table.push(l.slice(1, -1).split('|').map(c => c.trim())); continue; }
+    if ((m = l.match(/^(-|\d+\.)\s+(.*)/))) { const t = m[1] === '-' ? 'ul' : 'ol'; if (list !== t) { flush(); list = t; html += '<' + t + '>'; } html += '<li>' + inline(m[2]) + '</li>'; continue; }
+    if (list || table) flush();
+    para.push(l);
+  }
+  flush();
+  return {html, toc};
+}
+
+async function paneMethod(a) {
+  $('pane').innerHTML = '<p class="muted">Loading…</p>';
+  try {
+    const text = S.preview ? S.method[a.id] : (await api('analyses/' + a.id + '/methodology')).markdown;
+    const {html, toc} = md(text || 'No methodology written yet.');
+    $('pane').innerHTML = `<div class="md"><nav class="toc" aria-label="Sections">${toc.map(([s, t]) => '<a href="#" data-s="' + s + '">' + esc(t) + '</a>').join('')}</nav><article class="prose">${html}</article></div>`;
+    $('pane').querySelector('.toc').addEventListener('click', e => { const s = e.target.dataset?.s; if (s) { e.preventDefault(); $(s)?.scrollIntoView({behavior: 'smooth', block: 'start'}); } });
+  } catch (err) { $('pane').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+}
+
+/* ---------- Account audit ---------- */
+function dataPack(list) {
+  const pack = {};
+  for (const a of list) for (const i of a.inputs || []) {
+    const p = pack[i.id] ||= {id: i.id, label: i.label, description: i.description, columns: new Set(), used: [], required: false};
+    (i.expected_columns || []).forEach(c => p.columns.add(c.name));
+    p.used.push(a.display_name);
+    p.required ||= !!i.required;
+  }
+  return Object.values(pack);
+}
+
+function viewAudit() {
+  setNav('audit');
+  const cat = CATS.find(c => c.id === S.auditCat) || CATS[0];
+  const list = S.analyses.filter(a => inCat(a, cat.id));
+  const pack = dataPack(list);
+  const ready = apiOn() && list.length >= AUDIT_MIN;
+  $('view').innerHTML = `${previewNote()}
+  <h2 class="ptitle">Account audit</h2>
+  <p class="lede">One consolidated assessment of an account. Every relevant analysis screens the data, only the ones that find issues run in full, and the results come back as a single report.</p>
+  <div class="tools"><div class="seg" id="aseg" role="group" aria-label="Account type">${CATS.map(c => `<button type="button" data-c="${c.id}" aria-pressed="${c.id === cat.id}"><span class="dot" style="background:${c.c}"></span>${c.name}<span class="n">${S.analyses.filter(a => inCat(a, c.id)).length}</span></button>`).join('')}</div></div>
+  <div class="flow3">
+    <div class="fs"><b><i>1</i>Screen</b><p>A quick check of the ${cat.name} data against each analysis's warning signs. Fast and low cost.</p></div>
+    <div class="fs"><b><i>2</i>Deep-dive</b><p>Analyses that flag a problem are proposed for a full run. You choose which ones go ahead.</p></div>
+    <div class="fs"><b><i>3</i>One report</b><p>A scorecard by area, recommendations ranked across all analyses, and each analysis's own report.</p></div>
+  </div>
+  <div class="cols2">
+    <section class="box"><h4>Data to prepare</h4><p class="hint" style="margin:4px 0 6px">Each file is uploaded once and shared by every analysis that needs it.</p>
+      <div class="list">${pack.length ? pack.map(p => `<details class="li"><summary>${esc(p.label)}${p.required ? '' : ' <span class="hint">(optional)</span>'}<span class="tag" style="margin-left:auto">${p.used.length} analys${p.used.length === 1 ? 'is' : 'es'}</span></summary><div class="body"><span>${esc(p.description || '')}</span><span><b style="color:var(--ink)">Columns:</b> ${esc([...p.columns].join(', '))}</span><span><b style="color:var(--ink)">Used by:</b> ${esc(p.used.join(', '))}</span></div></details>`).join('') : '<p class="hint">Listed here once analyses for this account type are available.</p>'}</div></section>
+    <section class="box"><h4>What the audit covers</h4><p class="hint" style="margin:4px 0 6px">The ${cat.name} analyses and the warning signs each one screens for.</p>
+      <div class="list">${list.length ? list.map(a => `<details class="li"><summary>${esc(a.display_name)}<span class="tag" style="margin-left:auto">${esc(cap(a.area))}</span></summary><div class="body">${(a.audit_signals || []).length ? '<span><b style="color:var(--ink)">Screens for:</b></span>' + a.audit_signals.map(s => '<span>• ' + esc(s) + '</span>').join('') : '<span>No warning signs defined yet.</span>'}<a href="#analysis-${esc(a.id)}">Run it on its own →</a></div></details>`).join('') : '<p class="hint">Analyses for this account type are in preparation.</p>'}</div></section>
+  </div>
+  <div class="ready"><div class="meter"><span>${list.length} of ${AUDIT_MIN} ${cat.name} analyses needed for a useful audit</span><div><i style="width:${Math.min(100, list.length / AUDIT_MIN * 100)}%"></i></div></div>
+    <div class="actions"><button class="btn pri" type="button" ${ready ? '' : 'disabled'}>Start ${cat.name} audit</button></div></div>`;
+  $('aseg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.auditCat = b.dataset.c; viewAudit(); } });
+}
+
+/* ---------- Run history ---------- */
+function viewRuns() {
+  setNav('runs');
+  const rows = S.runs.map(r => `<tr><td><b>${esc(r.display_name || r.analysis_id)}</b></td><td>${esc(r.requested_by)}</td><td>${esc((r.started || '').replace('T', ' '))}</td><td><span class="sp ${esc(r.status)}">${esc(human(r.status))}</span></td>
+    <td>${(r.outputs || []).map(o => '<a href="api/runs/' + esc(r.run_id) + '/files/' + esc(o) + '">' + esc(outName(o)) + '</a>').join('<br>')}</td></tr>`).join('');
+  $('view').innerHTML = `${previewNote()}
+  <h2 class="ptitle">Run history</h2>
+  <p class="lede">Every analysis and audit run, with its status and reports.</p>
+  ${rows ? '<div class="scroll"><table class="runs stack"><thead><tr><th>Analysis</th><th>Requested by</th><th>Started</th><th>Status</th><th>Reports</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+         : '<div class="empty"><p style="margin:0 0 14px">No runs yet.</p><a class="btn pri" href="#analyses">Browse analyses</a></div>'}`;
+}
+
+addEventListener('hashchange', () => { route(); scrollTo({top: 0}); $('view').focus({preventScroll: true}); });
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body>
+</html>

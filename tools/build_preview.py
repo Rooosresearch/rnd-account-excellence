@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Builds a standalone preview of the platform page (no engine needed).
+"""Builds a standalone version of the platform page (no engine needed).
 
-Embeds the analyses' public settings and methodologies into app/static/index.html
-and writes dist/preview.html, used for the live preview link.
+Embeds the analyses' public settings and methodologies into app/static/index.html.
+
+    python tools/build_preview.py            # writes dist/preview.html
+    python tools/build_preview.py --site     # writes docs/index.html for GitHub Pages
+
+The standalone page lists the analyses and runs file checks in the visitor's
+browser; it never sends files anywhere. Running analyses needs the full app.
 """
 import json
 import re
@@ -31,7 +36,10 @@ data = {"status": {"user": "preview", "engine": "preview", "api_connected": Fals
 blob = json.dumps(data).replace("</", "<\\/")
 page = (REPO / "app" / "static" / "index.html").read_text(encoding="utf-8")
 assert "/*PREVIEW_DATA*/null" in page
-out = REPO / "dist" / "preview.html"
+site = "--site" in sys.argv
+out = REPO / ("docs/index.html" if site else "dist/preview.html")
 out.parent.mkdir(exist_ok=True)
+if site:
+    (out.parent / ".nojekyll").write_text("", encoding="utf-8")  # serve files as-is
 out.write_text(page.replace("/*PREVIEW_DATA*/null", blob), encoding="utf-8")
 print(f"Wrote {out} with {len(analyses)} analysis(es)")
