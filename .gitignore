@@ -1,0 +1,7 @@
+# Run outputs and local state (may contain client data or account-specific IDs)
+runs/
+state/
+__pycache__/
+*.pyc
+.env
+dist/

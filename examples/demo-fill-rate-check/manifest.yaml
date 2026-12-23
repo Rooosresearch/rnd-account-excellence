@@ -1,0 +1,58 @@
+id: demo-fill-rate-check
+display_name: "Demo: fill rate check by SSP"
+version: "0.1"
+status: draft
+owner: rohith
+reviewer: rohith
+last_reviewed: "2026-12-23"
+
+summary: >-
+  Engine test analysis. Flags SSPs whose fill rate fell sharply during the period.
+
+applies_to:
+  - web_publisher
+area: yield
+
+inputs:
+  - id: ssp_report
+    label: "Daily SSP performance report"
+    description: "One row per day per SSP with ad requests, impressions and revenue"
+    required: true
+    formats: [csv, xlsx]
+    min_date_range_days: 14
+    expected_columns:
+      - name: date
+        type: date
+        required: true
+      - name: ssp
+        type: text
+        required: true
+      - name: ad_requests
+        type: number
+        required: true
+      - name: impressions
+        type: number
+        required: true
+      - name: revenue
+        type: currency
+        unit: ""
+        required: true
+
+context_questions:
+  - id: reporting_currency
+    question: "Which currency are the revenue figures in?"
+    required: true
+
+outputs:
+  report:
+    file: report.docx
+    outline: templates/report_outline.md
+  findings:
+    file: findings.json
+    schema: reference/findings_schema.json
+
+model: sonnet
+estimated_runtime_minutes: 5
+
+audit_signals:
+  - "Fill rate on one SSP falls 5 or more percentage points between halves of the period"

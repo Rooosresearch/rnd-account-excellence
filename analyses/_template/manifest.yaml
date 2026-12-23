@@ -1,0 +1,59 @@
+# Settings the platform reads to list this analysis, build its input form and run it.
+# Replace every REPLACE value. Fields marked (later) are used once the platform exists.
+
+id: replace-with-analysis-id        # must match the folder name and SKILL.md `name`
+display_name: "REPLACE: Analysis name"
+version: "0.1"
+status: draft                       # draft | in-review | ready
+owner: "REPLACE: author"
+reviewer: "REPLACE: R&D reviewer"
+last_reviewed: "REPLACE: YYYY-MM-DD"
+
+summary: >-
+  REPLACE: One or two sentences shown to users in the analysis catalogue.
+
+applies_to:                         # account types (platform categories) this analysis fits; list all that apply:
+  - web_publisher                   # web_publisher | ssp | ctv  (other values are listed under "Other")
+area: yield                         # the area it belongs to, e.g. yield, programmatic, upr
+
+inputs:                             # files the user uploads. Reuse the standard input IDs
+                                    # (see analyses/README.md) so the account audit can share one upload
+  - id: REPLACE_input_id
+    label: "REPLACE: Name shown on the upload form"
+    description: "REPLACE: Which report to pull, from which platform, with which settings"
+    required: true
+    formats: [csv, xlsx]
+    min_date_range_days: 28         # REPLACE or remove
+    expected_columns:
+      - name: date
+        type: date
+        required: true
+      - name: REPLACE_column
+        type: number                # text | number | date | currency | percent
+        unit: ""                    # e.g. USD, %
+        required: true
+
+context_questions:                  # short answers the user gives with the files
+  - id: reporting_currency
+    question: "Which currency are the revenue figures in?"
+    required: true
+  - id: analysis_goal
+    question: "REPLACE: Anything specific the account team wants examined?"
+    required: false
+
+outputs:
+  report:
+    file: report.docx
+    outline: templates/report_outline.md
+  findings:
+    file: findings.json
+    schema: reference/findings_schema.json
+  workbook:                         # optional: keep only if the analysis needs an Excel output
+    file: workbook.xlsx
+    contents: "REPLACE: the sheets and what each holds"
+
+model: opus                         # opus | sonnet; opus for complex reasoning
+estimated_runtime_minutes: 10       # (later) REPLACE after testing
+
+audit_signals:                      # (later) measurable signs that this analysis is needed
+  - "REPLACE: e.g. fill rate below X% on line items with floors above $Y"

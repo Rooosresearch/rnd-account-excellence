@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Analysis findings",
+  "description": "Structured summary every analysis produces alongside its report. The platform uses it to display results and, later, the account audit uses it to compare analyses.",
+  "type": "object",
+  "required": ["analysis_id", "analysis_version", "period", "headline", "key_metrics", "findings", "recommendations", "data_issues"],
+  "properties": {
+    "analysis_id": { "type": "string" },
+    "analysis_version": { "type": "string" },
+    "period": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "string", "format": "date" },
+        "end": { "type": "string", "format": "date" }
+      }
+    },
+    "currency": { "type": "string" },
+    "headline": {
+      "type": "string",
+      "description": "One or two sentences: the main conclusion."
+    },
+    "key_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "unit"],
+        "properties": {
+          "name": { "type": "string" },
+          "value": { "type": "number" },
+          "unit": { "type": "string" },
+          "comparison": { "type": "string", "description": "Optional, e.g. 'vs. previous 28 days: -4.2%'" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "severity", "evidence"],
+        "properties": {
+          "id": { "type": "string", "description": "e.g. F1" },
+          "title": { "type": "string" },
+          "severity": { "enum": ["high", "medium", "low"] },
+          "evidence": { "type": "string", "description": "The figures the finding rests on." }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "action", "based_on", "priority"],
+        "properties": {
+          "id": { "type": "string", "description": "e.g. R1" },
+          "action": { "type": "string" },
+          "based_on": { "type": "array", "items": { "type": "string" }, "description": "Finding IDs" },
+          "priority": { "enum": ["high", "medium", "low"] },
+          "estimated_impact": { "type": "string", "description": "With the basis of the estimate" },
+          "effort": { "enum": ["low", "medium", "high"] }
+        }
+      }
+    },
+    "data_issues": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "suggested_next_analyses": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "IDs of other analyses worth running, if any"
+    }
+  }
+}
